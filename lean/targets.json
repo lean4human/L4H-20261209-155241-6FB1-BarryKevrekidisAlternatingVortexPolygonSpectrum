@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155241-6FB1-BarryKevrekidisAlternatingVortexPolygonSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even integer $N\\ge 6$, let $J_N$ be the Cartesian Jacobian of the point-vortex vector field at the regular unit $N$-gon specified below. Prove that the real spectrum of $J_N$ is invariant under $\\lambda\\mapsto-\\lambda$ and contains exactly $N/2-2$ distinct pairs $\\{\\lambda,-\\lambda\\}$ with $\\lambda>0$. Count each pair of eigenvalue values once, regardless of algebraic multiplicity. Equivalently, the set of nonzero real roots of $\\det(\\lambda I_{2N}-J_N)$ has cardinality $N-4$ and is invariant under negation.",
+          "title": "Barry–Kevrekidis Conjecture 4.4 on the Spectrum of Alternating Vortex Polygons",
+          "value": "The count quantifies the distinct positive real growth rates of the linearized alternating point-vortex polygon for each even size."
+        },
+        "zh": {
+          "statement": "对每个偶整数 $N\\ge 6$，设 $J_N$ 是下述点涡向量场在单位圆内接正 $N$ 边形处的笛卡尔坐标雅可比矩阵。证明 $J_N$ 的实特征值集合在 $\\lambda\\mapsto-\\lambda$ 下不变，且恰有 $N/2-2$ 对不同的实特征值 $\\{\\lambda,-\\lambda\\}$，其中 $\\lambda>0$。每对特征值只计一次，忽略代数重数。等价地，$\\det(\\lambda I_{2N}-J_N)$ 的非零实根集合在取负下不变，且基数为 $N-4$。",
+          "title": "Barry–Kevrekidis 猜想 4.4（交替点涡正多边形的谱）",
+          "value": "这一计数给出每种偶数规模下，交替点涡正多边形线性化的不同正实增长率的个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna M. Barry",
+          "P. G. Kevrekidis"
+        ],
+        "locator": "§4.1, Conjecture 4.4, p. 12 (BEC_VFP6.tex, lines 630–631). See §2, Eqs. (1)–(2), p. 3, and §4.1, pp. 9–10, including Lemma 4.2, for the model and normalization.",
+        "path": "README.md",
+        "prior_credit": "Anna M. Barry and P. G. Kevrekidis posed the exact count in Conjecture 4.4. Their Lemma 4.3 establishes linear instability for the even polygons with N ≥ 6. TrureTuring subsequently proved the exact count and real sign symmetry for the normalized point-vortex model in AlternatingPolygonSpectrum.result.",
+        "revision": "6867f5f5549d2b0786d8f258004af488769d689c",
+        "sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251"
+      },
+      "state": "preparing",
+      "target_digest": "3f0afcb7a5eb4f7e035d5b7261e4ebcc51fbf43a1ba3be659970aed7f9737eb0"
+    }
+  }
 }
