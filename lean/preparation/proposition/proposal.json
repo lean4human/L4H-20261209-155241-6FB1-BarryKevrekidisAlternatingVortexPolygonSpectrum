@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer $N\\ge 6$",
+      "id": "size-domain",
+      "lean_fragment": "∀ m : ℕ, 3 ≤ m →\n    (∀ x : ℝ, (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with interaction parameter $b=2$, constant precession frequency $\\Omega=1/2$, and charges $S_j=(-1)^{j+1}$ for $j=1,\\dots,N$.",
+      "id": "model-parameters",
+      "lean_fragment": "noncomputable def BarryKevrekidisVortexPolygon.charge (N : ℕ) (j : Fin N) : ℝ :=\n  (-1 : ℝ) ^ (j.val + 2)\n\n/-- The Cartesian point-vortex field with `b = 2` and `Ω = 1/2`. -/\nnoncomputable def BarryKevrekidisVortexPolygon.field (N : ℕ)\n    (z : Fin N ⊕ Fin N → ℝ) : Fin N ⊕ Fin N → ℝ := fun p =>\n  match p with\n  | Sum.inl j =>\n      -BarryKevrekidisVortexPolygon.charge N j * (1 / 2 : ℝ) * z (Sum.inr j) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d_{jk}^2=(x_j-x_k)^2+(y_j-y_k)^2$. On configurations with pairwise distinct vertices, the equations are\n\n$$\n\\begin{aligned}\n\\dot x_j&=-\\tfrac12 S_j y_j-\\sum_{k\\ne j} S_k\\frac{y_j-y_k}{d_{jk}^2},\\\\\n\\dot y_j&=\\phantom{-}\\tfrac12 S_j x_j+\\sum_{k\\ne j} S_k\\frac{x_j-x_k}{d_{jk}^2}.\n\\end{aligned}\n$$",
+      "id": "cartesian-field",
+      "lean_fragment": "    (z : Fin N ⊕ Fin N → ℝ) : Fin N ⊕ Fin N → ℝ := fun p =>\n  match p with\n  | Sum.inl j =>\n      -BarryKevrekidisVortexPolygon.charge N j * (1 / 2 : ℝ) * z (Sum.inr j) -\n        ∑ k : Fin N, if k = j then 0 else\n          BarryKevrekidisVortexPolygon.charge N k * (z (Sum.inr j) - z (Sum.inr k)) /\n            ((z (Sum.inl j) - z (Sum.inl k)) ^ 2 +\n              (z (Sum.inr j) - z (Sum.inr k)) ^ 2)\n  | Sum.inr j =>\n      BarryKevrekidisVortexPolygon.charge N j * (1 / 2 : ℝ) * z (Sum.inl j) +\n        ∑ k : Fin N, if k = j then 0 else\n          BarryKevrekidisVortexPolygon.charge N k * (z (Sum.inl j) - z (Sum.inl k)) /\n            ((z (Sum.inl j) - z (Sum.inl k)) ^ 2 +\n              (z (Sum.inr j) - z (Sum.inr k)) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equilibrium of Lemma 4.2 has vertices $(x_j,y_j)=(\\cos(2\\pi j/N),\\sin(2\\pi j/N))$.",
+      "id": "unit-equilibrium",
+      "lean_fragment": "noncomputable def BarryKevrekidisVortexPolygon.polygon (N : ℕ) : Fin N ⊕ Fin N → ℝ := fun p =>\n  match p with\n  | Sum.inl j => Real.cos (2 * Real.pi * (j.val + 1 : ℝ) / N)\n  | Sum.inr j => Real.sin (2 * Real.pi * (j.val + 1 : ℝ) / N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Jacobian is the $2N\\times 2N$ matrix of the first partial derivatives of this vector field in $(x_1,\\dots,x_N,y_1,\\dots,y_N)$ at that equilibrium.",
+      "id": "jacobian",
+      "lean_fragment": "noncomputable def BarryKevrekidisVortexPolygon.jacobian (N : ℕ) :\n    Matrix (Fin N ⊕ Fin N) (Fin N ⊕ Fin N) ℝ :=\n  fun p q =>\n    deriv (fun t : ℝ => BarryKevrekidisVortexPolygon.field N\n      (BarryKevrekidisVortexPolygon.polygon N + t • Pi.single q 1) p) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the real spectrum of $J_N$ is invariant under $\\lambda\\mapsto-\\lambda$",
+      "id": "sign-symmetry",
+      "lean_fragment": "    (∀ x : ℝ, (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot x →\n      (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot (-x)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains exactly $N/2-2$ distinct pairs $\\{\\lambda,-\\lambda\\}$ with $\\lambda>0$. Count each pair of eigenvalue values once, regardless of algebraic multiplicity. Equivalently, the set of nonzero real roots of $\\det(\\lambda I_{2N}-J_N)$ has cardinality $N-4$ and is invariant under negation.",
+      "id": "distinct-nonzero-count",
+      "lean_fragment": "      {x : ℝ | x ≠ 0 ∧ (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot x}.ncard =\n        2 * (m - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6867f5f5549d2b0786d8f258004af488769d689c",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the Cartesian point-vortex field, the unit alternating polygon, and the Jacobian computed by coordinate derivatives. Its real characteristic roots are closed under negation and the distinct nonzero ones have the exact conjectured count.",
+      "credit": "Anna M. Barry and P. G. Kevrekidis posed Conjecture 4.4 in arXiv:1306.1545v2 and established instability in Lemma 4.3. The pinned TrureTuring theorem AlternatingPolygonSpectrum.result proves the full normalized count and sign symmetry.",
+      "motivation": "The positive real growth rates of the linearized alternating polygon govern particle-model instability. The conjecture asks for their exact number as the polygon size grows.",
+      "statement": "For every even integer $N\\ge 6$, let $J_N$ be the Cartesian Jacobian of the point-vortex vector field at the regular unit $N$-gon specified below. Prove that the real spectrum of $J_N$ is invariant under $\\lambda\\mapsto-\\lambda$ and contains exactly $N/2-2$ distinct pairs $\\{\\lambda,-\\lambda\\}$ with $\\lambda>0$. Count each pair of eigenvalue values once, regardless of algebraic multiplicity. Equivalently, the set of nonzero real roots of $\\det(\\lambda I_{2N}-J_N)$ has cardinality $N-4$ and is invariant under negation.",
+      "title": "Barry–Kevrekidis Conjecture 4.4 on the Spectrum of Alternating Vortex Polygons"
+    },
+    "zh": {
+      "contribution": "目标定义笛卡尔坐标下的点涡向量场、交替涡强的单位正多边形和逐坐标求导所得的雅可比。它刻画实特征根的取负对称性，并给出不同非零实根的确切个数。",
+      "credit": "Anna M. Barry 与 P. G. Kevrekidis 在 arXiv:1306.1545v2 提出猜想 4.4，并在引理 4.3 建立线性不稳定性。TrureTuring 的固定声明 AlternatingPolygonSpectrum.result 证明归一化模型的取负对称性及确切计数。",
+      "motivation": "交替点涡正多边形线性化的正实特征值对应实增长率。猜想要求确定每个允许的多边形规模下有多少种这样的增长率。",
+      "statement": "对每个偶整数 $N\\ge 6$，设 $J_N$ 是下述点涡向量场在单位圆内接正 $N$ 边形处的笛卡尔坐标雅可比矩阵。证明 $J_N$ 的实特征值集合在 $\\lambda\\mapsto-\\lambda$ 下不变，且恰有 $N/2-2$ 对不同的实特征值 $\\{\\lambda,-\\lambda\\}$，其中 $\\lambda>0$。每对特征值只计一次，忽略代数重数。等价地，$\\det(\\lambda I_{2N}-J_N)$ 的非零实根集合在取负下不变，且基数为 $N-4$。",
+      "title": "Barry–Kevrekidis 猜想 4.4（交替点涡正多边形的谱）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155241-6FB1-BarryKevrekidisAlternatingVortexPolygonSpectrum",
+  "review_scope": {
+    "boundary_cases": "N=6 is the first case and gives one pair. The count discards zero, which is fixed by sign reversal. The domain starts above the dipole and square cases.",
+    "correspondence": {
+      "conclusion": "The target asserts real-root closure under negation and equality of the nonzero real-root set cardinality to 2(m−2). The roots are counted as distinct values.",
+      "correspondence": "The polar and Cartesian linearizations are similar at the equilibrium. The paper’s characteristic determinant is even in the spectral variable, giving sign symmetry. Each nonzero real pair contributes two values, so the cardinality equality is equivalent to N/2−2 pairs.",
+      "definitions": "The paper’s planar equations specialize to b=2 and constant Ω=1/2 with alternating charges. The target differentiates their Cartesian field at the unit regular polygon.",
+      "hypotheses": "The even-size equilibrium from Lemma 4.2 has the vertices in cyclic one-based order. The target quantifies over natural m≥3 and sets N=2m.",
+      "reviewer": "site-review-vEd6O4x43TY2IaA81qVTMmnkI269gAlwtieOVpqhca4",
+      "scope": "The statement concerns the alternating unit polygon of the point-vortex ODE. The distinct real pair count is the scope of the conjectural obligation and the pinned declaration.",
+      "source_statement": "Section 4.1, Conjecture 4.4 on p. 12 of arXiv:1306.1545v2, gives exactly N/2−2 distinct pairs of real eigenvalues for N≥6 in the alternating polygon equilibrium family."
+    },
+    "dependencies": "The model comes from Section 2, Eqs. (1)–(2), and the equilibrium and linearization from Section 4.1, Lemmas 4.2–4.3. The frozen statement imports Mathlib. The exact-count proof is the separately credited pinned TrureTuring result.",
+    "domains": "The vortex count ranges over even integers N≥6, encoded by natural m≥3. Cartesian coordinates, frequency and the characteristic-root variable are real. The matrix indices are a pair of finite coordinate blocks.",
+    "nonvacuity": "Every allowed size has a specified unit regular polygon and a collision-free neighborhood. The paper gives the equilibrium at Ω=1/2. The matrix characteristic polynomial is monic and has a finite real-root set.",
+    "preparer": "site-publication-6867f5f5549d2b0786d8f258004af488769d689c",
+    "reviewer": "site-review-vEd6O4x43TY2IaA81qVTMmnkI269gAlwtieOVpqhca4",
+    "source_sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251",
+    "target_digest": "3f0afcb7a5eb4f7e035d5b7261e4ebcc51fbf43a1ba3be659970aed7f9737eb0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna M. Barry",
+      "P. G. Kevrekidis"
+    ],
+    "locator": "§4.1, Conjecture 4.4, p. 12 (BEC_VFP6.tex, lines 630–631). See §2, Eqs. (1)–(2), p. 3, and §4.1, pp. 9–10, including Lemma 4.2, for the model and normalization.",
+    "path": "README.md",
+    "prior_credit": "Anna M. Barry and P. G. Kevrekidis posed the exact count in Conjecture 4.4. Their Lemma 4.3 establishes linear instability for the even polygons with N ≥ 6. TrureTuring subsequently proved the exact count and real sign symmetry for the normalized point-vortex model in AlternatingPolygonSpectrum.result.",
+    "revision": "6867f5f5549d2b0786d8f258004af488769d689c",
+    "sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251"
+  },
+  "source_digest": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251",
+  "sources": {
+    "README.md": {
+      "sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix Polynomial\n\n/-- Alternating charge, with `j` the zero-based label corresponding to the source's `j+1`. -/\nnoncomputable def BarryKevrekidisVortexPolygon.charge (N : ℕ) (j : Fin N) : ℝ :=\n  (-1 : ℝ) ^ (j.val + 2)\n\n/-- The Cartesian point-vortex field with `b = 2` and `Ω = 1/2`. -/\nnoncomputable def BarryKevrekidisVortexPolygon.field (N : ℕ)\n    (z : Fin N ⊕ Fin N → ℝ) : Fin N ⊕ Fin N → ℝ := fun p =>\n  match p with\n  | Sum.inl j =>\n      -BarryKevrekidisVortexPolygon.charge N j * (1 / 2 : ℝ) * z (Sum.inr j) -\n        ∑ k : Fin N, if k = j then 0 else\n          BarryKevrekidisVortexPolygon.charge N k * (z (Sum.inr j) - z (Sum.inr k)) /\n            ((z (Sum.inl j) - z (Sum.inl k)) ^ 2 +\n              (z (Sum.inr j) - z (Sum.inr k)) ^ 2)\n  | Sum.inr j =>\n      BarryKevrekidisVortexPolygon.charge N j * (1 / 2 : ℝ) * z (Sum.inl j) +\n        ∑ k : Fin N, if k = j then 0 else\n          BarryKevrekidisVortexPolygon.charge N k * (z (Sum.inl j) - z (Sum.inl k)) /\n            ((z (Sum.inl j) - z (Sum.inl k)) ^ 2 +\n              (z (Sum.inr j) - z (Sum.inr k)) ^ 2)\n\n/-- The regular unit `N`-gon in the source's cyclic order. -/\nnoncomputable def BarryKevrekidisVortexPolygon.polygon (N : ℕ) : Fin N ⊕ Fin N → ℝ := fun p =>\n  match p with\n  | Sum.inl j => Real.cos (2 * Real.pi * (j.val + 1 : ℝ) / N)\n  | Sum.inr j => Real.sin (2 * Real.pi * (j.val + 1 : ℝ) / N)\n\n/-- Cartesian Jacobian, defined by the partial derivative in each coordinate direction. -/\nnoncomputable def BarryKevrekidisVortexPolygon.jacobian (N : ℕ) :\n    Matrix (Fin N ⊕ Fin N) (Fin N ⊕ Fin N) ℝ :=\n  fun p q =>\n    deriv (fun t : ℝ => BarryKevrekidisVortexPolygon.field N\n      (BarryKevrekidisVortexPolygon.polygon N + t • Pi.single q 1) p) 0\n\n/-- Barry and Kevrekidis, Conjecture 4.4 in arXiv:1306.1545v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 3 ≤ m →\n    (∀ x : ℝ, (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot x →\n      (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot (-x)) ∧\n      {x : ℝ | x ≠ 0 ∧ (BarryKevrekidisVortexPolygon.jacobian (2 * m)).charpoly.IsRoot x}.ncard =\n        2 * (m - 2)\n",
+    "state": "preparing",
+    "target_digest": "3f0afcb7a5eb4f7e035d5b7261e4ebcc51fbf43a1ba3be659970aed7f9737eb0"
+  },
+  "target_id": "proposition"
+}

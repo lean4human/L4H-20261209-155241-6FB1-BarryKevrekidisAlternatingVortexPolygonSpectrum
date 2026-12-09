@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first case is m=3 and N=6. The dipole and square and all odd sizes fall outside this quantified family.",
+      "clause": "size-domain",
+      "conclusion": "Both conjuncts are required at each admitted size, with the same Jacobian appearing in each conjunct.",
+      "definitions": "The parameter m is half the number of vertices. The polygon and Jacobian take the doubled index 2*m.",
+      "dependencies": "Lemma 4.2 supplies the unit even polygon equilibrium, while the lower threshold comes from Conjecture 4.4.",
+      "hypotheses": "The implication guard m≥3 represents the lower bound after evenness has been built into the argument 2*m.",
+      "nonvacuity": "There is an admissible parameter m=3, for which the polygon has six distinct vertices on the circle.",
+      "quantifiers": "Every natural m at least three enters the universal quantifier. Exactly the even integers N at least six are reached by N=2m.",
+      "scope_and_credit": "Anna M. Barry and P. G. Kevrekidis formulate this size-uniform conjecture in their 2013 article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index has charge positive one and the last index at even N has charge negative one, including across the closing edge.",
+      "clause": "model-parameters",
+      "conclusion": "The chosen charges alternate starting with positive one and appear in both components of the field.",
+      "definitions": "At index j.val, the one-based label is j.val+1 and its charge is the real power of minus one with exponent j.val+2.",
+      "dependencies": "The charge definition is called at j and k in the field. The model normalization uses the paper’s equations and equilibrium.",
+      "hypotheses": "The field fixes the factor b/2 at one and the coefficient Ω at one half. The source fixes b in Section 2 and Ω in Lemma 4.2.",
+      "nonvacuity": "The choice is realized for each even N under consideration. At N=6 the cyclic charges are +, −, +, −, +, −.",
+      "quantifiers": "The charge formula is applied at all j in Fin N, which covers the paper’s labels one through N after shifting by one.",
+      "scope_and_credit": "The ODE parameters and alternating convention are those of Barry and Kevrekidis in Sections 2 and 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is excluded explicitly. Around a polygon with N≥6, all off-diagonal denominators stay nonzero locally.",
+      "clause": "cartesian-field",
+      "conclusion": "The x component subtracts both the precession and the interaction, while the y component adds each corresponding term.",
+      "definitions": "The divisor is the sum of the squared x-coordinate difference and squared y-coordinate difference for j and k.",
+      "dependencies": "Eqs. (1) and (2), with b=2 and Ω=1/2, yield these components. The field uses the previously fixed charge at each j and k.",
+      "hypotheses": "The coordinate formula agrees with the ODE on pairwise distinct positions, where every off-diagonal divisor is positive.",
+      "nonvacuity": "The listed unit polygon provides a collision-free configuration for every size covered by the proposition.",
+      "quantifiers": "For each vortex index j in each coordinate block, the finite sum ranges over k in Fin N and gives zero to the k=j term.",
+      "scope_and_credit": "This is the planar point-vortex model in the paper and provides the field differentiated by the Cartesian target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last angle is 2π and gives the vertex (1,0). The angles are distinct modulo 2π throughout the chosen one-based range.",
+      "clause": "unit-equilibrium",
+      "conclusion": "The polygon supplies the evaluation point to the Jacobian. The equilibrium assertion comes from the paper and explains that choice.",
+      "definitions": "The two real coordinates use cosine and sine of the common angle 2π(j.val+1)/N, at unit radius.",
+      "dependencies": "The cyclic root-of-unity labels appear on p. 9 and Lemma 4.2 gives the even polygon equilibrium at Ω=1/2.",
+      "hypotheses": "Among these normalized polygons the target restricts to even N≥6, with Ω fixed at one half as in Lemma 4.2.",
+      "nonvacuity": "The unit polygon exists at every admitted size. Lemma 4.2 identifies it as an equilibrium for the stated frequency.",
+      "quantifiers": "Each one-based label from one through N is used once, via the corresponding value j.val+1 of an element of Fin N.",
+      "scope_and_credit": "Barry and Kevrekidis establish the normalization and equilibrium in Section 4.1 before stating the spectral count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A local angular chart may be chosen separately near each vertex, including the vertex written at angle 2π.",
+      "clause": "jacobian",
+      "conclusion": "At an equilibrium the derivative of the coordinate change conjugates the two linearizations, preserving characteristic roots.",
+      "definitions": "The derivative at zero of the p component along polygon + t times the q-th standard basis vector is the p,q partial derivative.",
+      "dependencies": "This derivative uses the actual Cartesian field. The vanishing field at the equilibrium makes the Jacobian transformation a similarity.",
+      "hypotheses": "The polygon has distinct vertices and radius one. The field is smooth near it, and polar coordinates give local charts there.",
+      "nonvacuity": "Both index blocks have N elements and the evaluation point is specified at every admissible size.",
+      "quantifiers": "For each row index p and column index q in the sum of the two Fin N coordinate blocks, the definition returns one real entry.",
+      "scope_and_credit": "Lemma 4.3 uses a polar matrix for the same ODE. The Cartesian encoding implements the same spectral question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is fixed by negation, so if it is a real root this condition includes it automatically.",
+      "clause": "sign-symmetry",
+      "conclusion": "The implication under negation gives invariance because applying it at −x yields the reverse direction.",
+      "definitions": "The characteristic polynomial of the real matrix expresses the determinant of x times the identity minus the Jacobian.",
+      "dependencies": "Linearization similarity transports the paper’s even characteristic determinant to the Cartesian coordinates used by Lean.",
+      "hypotheses": "The implication starts with an actual root. The paper’s polar block formula expresses the determinant through λ squared at this equilibrium.",
+      "nonvacuity": "The spectrum refers to the specified smooth ODE Jacobian, and the second conjunct records a positive number of nonzero real roots at every admissible size.",
+      "quantifiers": "For every real x and every admitted size, the first conjunct sends membership in the real characteristic-root set to membership at −x.",
+      "scope_and_credit": "The sign pairing accompanies the original exact-count conjecture and is already reflected in the paper’s determinant computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=3 the formula gives two distinct nonzero real roots, hence one pair, agreeing with the paper’s N=6 value despite repeated eigenvalues.",
+      "clause": "distinct-nonzero-count",
+      "conclusion": "The sign pairs each have two elements and one positive representative. Half of 2(m−2) yields N/2−2 such pairs.",
+      "definitions": "Set membership counts a real value once. A root of the matrix characteristic polynomial is an eigenvalue value.",
+      "dependencies": "The sign-symmetry conjunct and the finite distinct-value count together give the source’s pair count. Lemma 4.3 gives the antecedent instability background.",
+      "hypotheses": "The first conjunct supplies symmetry and nonzero x has a different negative. The guard m≥3 makes the natural subtraction exact.",
+      "nonvacuity": "The characteristic polynomial is monic and its real roots form a finite set. At m≥3 the mandated count is positive.",
+      "quantifiers": "At each admitted m the ncard applies to the set of x in the reals satisfying both nonzero and characteristic-root predicates.",
+      "scope_and_credit": "Barry and Kevrekidis pose the exact count. The pinned TrureTuring theorem proves the full frozen normalized statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e5bcd661ee61409a7d43b1901fa5000f8e63a1604d3dd28544d4ec5acce4227",
+  "repository": "lean4human/L4H-20261209-155241-6FB1-BarryKevrekidisAlternatingVortexPolygonSpectrum",
+  "reviewer_operation": "site-review-vEd6O4x43TY2IaA81qVTMmnkI269gAlwtieOVpqhca4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses cover the even-size range, model constants and charges, both planar equations on the collision-free domain, the normalized equilibrium, its Jacobian, the symmetry of its real roots, and the exact distinct-pair count. The source establishes existence and instability in Lemmas 4.2–4.3 and states the remaining exact count in Conjecture 4.4. The count uses distinct nonzero values and sign pairing, preserving the source’s full spectral obligation at every admitted size.",
+  "source_digest": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251",
+  "target_id": "proposition"
+}
