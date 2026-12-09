@@ -24,6 +24,30 @@
           "value": "这一计数给出每种偶数规模下，交替点涡正多边形线性化的不同正实增长率的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "N=6 is the first case and gives one pair. The count discards zero, which is fixed by sign reversal. The domain starts above the dipole and square cases.",
+        "correspondence": {
+          "conclusion": "The target asserts real-root closure under negation and equality of the nonzero real-root set cardinality to 2(m−2). The roots are counted as distinct values.",
+          "correspondence": "The polar and Cartesian linearizations are similar at the equilibrium. The paper’s characteristic determinant is even in the spectral variable, giving sign symmetry. Each nonzero real pair contributes two values, so the cardinality equality is equivalent to N/2−2 pairs.",
+          "definitions": "The paper’s planar equations specialize to b=2 and constant Ω=1/2 with alternating charges. The target differentiates their Cartesian field at the unit regular polygon.",
+          "hypotheses": "The even-size equilibrium from Lemma 4.2 has the vertices in cyclic one-based order. The target quantifies over natural m≥3 and sets N=2m.",
+          "reviewer": "site-review-vEd6O4x43TY2IaA81qVTMmnkI269gAlwtieOVpqhca4",
+          "scope": "The statement concerns the alternating unit polygon of the point-vortex ODE. The distinct real pair count is the scope of the conjectural obligation and the pinned declaration.",
+          "source_statement": "Section 4.1, Conjecture 4.4 on p. 12 of arXiv:1306.1545v2, gives exactly N/2−2 distinct pairs of real eigenvalues for N≥6 in the alternating polygon equilibrium family."
+        },
+        "dependencies": "The model comes from Section 2, Eqs. (1)–(2), and the equilibrium and linearization from Section 4.1, Lemmas 4.2–4.3. The frozen statement imports Mathlib. The exact-count proof is the separately credited pinned TrureTuring result.",
+        "domains": "The vortex count ranges over even integers N≥6, encoded by natural m≥3. Cartesian coordinates, frequency and the characteristic-root variable are real. The matrix indices are a pair of finite coordinate blocks.",
+        "evidence": {
+          "audit_sha256": "0177fecf52a4e9aea6a410570c48e85181d637833639b2e42ac079d6a93cc67f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e5bcd661ee61409a7d43b1901fa5000f8e63a1604d3dd28544d4ec5acce4227"
+        },
+        "nonvacuity": "Every allowed size has a specified unit regular polygon and a collision-free neighborhood. The paper gives the equilibrium at Ω=1/2. The matrix characteristic polynomial is monic and has a finite real-root set.",
+        "preparer": "site-publication-6867f5f5549d2b0786d8f258004af488769d689c",
+        "reviewer": "site-review-vEd6O4x43TY2IaA81qVTMmnkI269gAlwtieOVpqhca4",
+        "source_sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251",
+        "target_digest": "3f0afcb7a5eb4f7e035d5b7261e4ebcc51fbf43a1ba3be659970aed7f9737eb0"
+      },
       "source": {
         "authors": [
           "Anna M. Barry",
@@ -35,7 +59,7 @@
         "revision": "6867f5f5549d2b0786d8f258004af488769d689c",
         "sha256": "23995a7eb2f32c00a190de078186d07a90cf09f1987bcb48ad2402a4b115b251"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3f0afcb7a5eb4f7e035d5b7261e4ebcc51fbf43a1ba3be659970aed7f9737eb0"
     }
   }
